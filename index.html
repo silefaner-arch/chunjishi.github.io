@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简易交互页面</title>
+    <style>
+        /* 简单样式 */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+            background-color: #f0f0f0;
+        }
+        .box {
+            width: 200px;
+            height: 150px;
+            background-color: #4285f4;
+            color: white;
+            text-align: center;
+            line-height: 150px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .box:hover {
+            transform: scale(1.05);
+            background-color: #3367d6;
+        }
+        #output {
+            margin-top: 30px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 交互元素 -->
+    <div class="box" id="interactiveBox">点击我</div>
+    <p id="output">交互结果会显示在这里</p>
+
+    <script>
+        // 交互逻辑
+        const box = document.getElementById('interactiveBox');
+        const output = document.getElementById('output');
+        let clickCount = 0;
+
+        // 点击事件
+        box.onclick = function() {
+            clickCount++;
+            // 随机修改背景色
+            const randomColor = `#${Math.floor(Math.random()*16777215).toString(16)}`;
+            box.style.backgroundColor = randomColor;
+            
+            // 更新显示内容
+            if (clickCount === 1) {
+                output.textContent = `已点击1次，背景色已变化！`;
+            } else {
+                output.textContent = `已点击${clickCount}次，继续点击试试~`;
+            }
+        };
+    </script>
+</body>
+</html>
